@@ -36,4 +36,4 @@ A full path typed into Go to Folder skips the `accept` filter, as in any Mac pic
 
 ## Open
 
-- Owner: update the installed app (Settings › About & updates) to 0.1.6.
+- None. The owner's app went straight to 0.1.7 (see [macos-update-hang](2026-12-21-macos-update-hang.md)); Attach files opened the picker there.

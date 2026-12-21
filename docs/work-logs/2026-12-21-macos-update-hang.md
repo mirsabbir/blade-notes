@@ -1,7 +1,7 @@
 ---
 type: work-log
 date: 2026-12-21
-status: "Fixed and released as v0.1.7; updates from 0.1.7 on quit by themselves. 0.1.6 → 0.1.7 still needs one Force Quit."
+status: "Fixed and released as v0.1.7; owner's app on 0.1.7. Updates from 0.1.7 on quit by themselves."
 title: "macOS app: in-app updates hang until Force Quit"
 tags: [desktop, macos, updater, appkit]
 source: docs/work-logs/2026-12-21-macos-update-hang.md
@@ -44,8 +44,11 @@ Test copies of the 0.1.6 app and the fixed app (own bundle id, updates off), eac
 
 Test copies' data deleted afterwards.
 
+## Owner's app
+
+Stuck mid-update on 0.1.5 (0.1.6 staged). At the owner's request: stopped the waiting helper, quit the app (SIGTERM was enough), installed 0.1.7 from the verified release DMG, opened it. It came back signed in with the library; **Attach files** opened the picker (cancelled, nothing attached). The abandoned 0.1.6 staging folder was deleted.
+
 ## Open
 
-- An update runs the installed version's code, so **0.1.6 → 0.1.7 still hangs once**: Force Quit (⌥⌘⎋) and the helper installs and reopens. Or install 0.1.7 from the DMG.
-- The owner's 0.1.5 app was stuck mid-update at the time: Force Quit installs 0.1.6.
+- An update runs the installed version's code, so anyone on 0.1.2–0.1.6 still hangs once on the way to 0.1.7: Force Quit (⌥⌘⎋) and the helper installs and reopens, or install from the DMG.
 - First real proof of the fix: the next update from 0.1.7.
