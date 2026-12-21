@@ -1,4 +1,5 @@
 import AppKit
+import UniformTypeIdentifiers
 import WebKit
 
 /// Blade Notes for macOS: one native window around the web app. The web app keeps its
@@ -110,6 +111,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         alert.addButton(withTitle: "Cancel")
         alert.window.initialFirstResponder = field
         return alert.runModal() == .alertFirstButtonReturn ? field.stringValue : nil
+    }
+
+    /// <input type="file"> (Attach files, Image): on macOS WKWebView opens no picker unless the app does.
+    /// The input's `accept` list is only on a private property; if it is gone, any file can be picked.
+    func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters, initiatedByFrame frame: WKFrameInfo) async -> [URL]? {
+        let panel = NSOpenPanel()
+        panel.allowsMultipleSelection = parameters.allowsMultipleSelection
+        panel.canChooseDirectories = parameters.allowsDirectories
+        if parameters.responds(to: NSSelectorFromString("_acceptedMIMETypes")),
+           let types = parameters.value(forKey: "_acceptedMIMETypes") as? [String] {
+            panel.allowedContentTypes = types.compactMap { UTType(mimeType: $0) }
+        }
+        return await panel.beginSheetModal(for: window) == .OK ? panel.urls : nil
     }
 
     /// No network on start-up: show a plain message with a retry instead of a blank window.

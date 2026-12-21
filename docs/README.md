@@ -56,6 +56,7 @@ How Blade Notes works, how to run it, why it is built this way, and what was don
 
 | Date | Topic | Status |
 |---|---|---|
+| [2026-12-21](work-logs/2026-12-21-macos-file-picker.md) | macOS app: Attach files and Image open a file picker | Fixed in the macOS app; released as v0.1.6. |
 | [2026-11-16](work-logs/2026-11-16-outlook-calendar.md) | Outlook calendar sync: Microsoft app registration | App registered and stored (secret until 2028-11-16); Outlook not connected yet. |
 | [2026-11-15](work-logs/2026-11-15-google-calendar.md) | Google Calendar sync: OAuth app, privacy page, first sync | Live 2026-11-15; event written and removed in the owner's calendar. |
 | [2026-11-15](work-logs/2026-11-15-mcp-server.md) | MCP server: AI agents read and change the library | Live 2026-11-15; checked end to end on the site. |
