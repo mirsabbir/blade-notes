@@ -42,7 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         // A page that never answers must not keep the app open: quit after 3 s regardless.
         var answered = false
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { if !answered { NSApp.reply(toApplicationShouldTerminate: true) } }
+        after(3) { if !answered { NSApp.reply(toApplicationShouldTerminate: true) } }
         web.evaluateJavaScript("window.__bladeBusy ? window.__bladeBusy() : null") { result, _ in
             guard !answered else { return }
             answered = true
@@ -55,9 +55,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
                 alert.addButton(withTitle: "Quit Anyway")
                 if alert.runModal() != .alertSecondButtonReturn { return NSApp.reply(toApplicationShouldTerminate: false) }
             }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { NSApp.reply(toApplicationShouldTerminate: true) }
+            self.after(0.4) { NSApp.reply(toApplicationShouldTerminate: true) }
         }
         return .terminateLater
+    }
+
+    /// The reply to Quit goes through a run-loop timer, not DispatchQueue.main: AppKit waits for it in
+    /// a nested run loop, and when Quit comes from a main-queue block (installUpdate), that queue is
+    /// busy until the reply, so a reply queued there never runs and the app hangs.
+    private func after(_ seconds: TimeInterval, _ reply: @escaping () -> Void) {
+        let timer = Timer(timeInterval: seconds, repeats: false) { _ in reply() }
+        RunLoop.main.add(timer, forMode: .common)
+        RunLoop.main.add(timer, forMode: .modalPanel)
     }
 
     func applicationShouldHandleReopen(_ app: NSApplication, hasVisibleWindows: Bool) -> Bool {
